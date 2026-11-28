@@ -1,29 +1,47 @@
 # AprendeInvest Global
 
-Protótipo frontend de uma experiência educacional sobre investimentos internacionais e cotas tokenizadas, adaptado do AprendeInvest original.
+Experiência educacional gamificada sobre investimentos internacionais, cotas tokenizadas e riscos. Protótipo frontend local, sem login, backend, Supabase, blockchain real, carteira real ou integração externa.
 
-## Passo 1 — Fundação visual
-Sete regiões navegáveis, entrada, diagnóstico demonstrativo, jornada, prévias de atividades, laboratório, carteira fictícia, progresso, conclusão e glossário. O estado registra apenas regiões exploradas; não representa conhecimento comprovado. Tempo-alvo de 15 minutos, ainda não medido com participantes. Não há backend, login, Supabase, carteira real, blockchain real ou serviços externos.
+## Passo 2 — experiência jogável
 
-### Executar
-Na raiz: `python -m http.server 8000` (ou `py -m http.server 8000` no Windows). Abra http://localhost:8000. Não requer npm ou instalação de dependências. Rotas por hash permitem links diretos e histórico do navegador em hospedagem estática.
+Sete regiões sequenciais, 18 etapas interativas de prática, feedback com novas tentativas, seis laboratórios revisáveis após desbloqueio e uma missão final com classificação por arrastar ou selecionar peças. As simulações são fictícias e não recomendam produtos financeiros.
 
-### Arquitetura
-- `src/worlds.js`: conteúdo preliminar e trilha.
-- `src/art.js`: ilustrações SVG originais e ícones.
-- `src/core/`: estado, navegação e contrato da avaliação.
-- `src/components/ui.js`: componentes compartilhados.
-- `src/pages/views.js`: telas e prévias.
-- `src/styles.css`: design system responsivo.
-- `src/app.js`: controlador de navegação e interações.
+- Conversão: R$ 1.000 → US$ 200 ao câmbio fictício de R$ 5.
+- Cotas: 2 de 10 cotas iguais de US$ 100, sem extrapolar o saldo da narrativa.
+- Token Lab: inspecionar ativo, documentos e representação antes de emitir 2 tokens fictícios.
+- Carteira: escolher uma forma de custódia e simular recebimento; não existem chaves reais.
+- Registro: emissão, transferência e confirmação em registros didáticos.
+- Risco: R$ 935, R$ 1.080 e resgate indisponível, além de diversificação em três eventos.
+- Missão final: classificar informações e aplicar conceitos em novas perguntas.
 
-A versão global utiliza uma chave própria de armazenamento local, sem apagar o progresso do protótipo anterior. Reiniciar o percurso apaga apenas o estado global. Todos os valores exibidos são fictícios. As prévias não são instrumentos de avaliação.
+A progressão registra conclusão, não comprovação de domínio. Cada região concede 20 XP e um selo uma única vez. Revisões não multiplicam recompensas. O saldo narrativo não muda pelos experimentos de risco, que são independentes. Uma atividade interrompida reinicia; regiões concluídas persistem no navegador. A versão usa chave de armazenamento própria e não converte as prévias do Passo 1 em créditos de conclusão.
 
-### Próximos passos
-2. Minigames educacionais, feedback, simulações e recompensas.
-3. Pré/pós-teste equivalente, revisão adaptativa, coleta voluntária e anônima, exportação, revisão de fontes e testes com participantes.
+## Executar
 
-### Origem e transparência
-A fundação original foi criada antes do evento. Esta adaptação também é trabalho de prototipagem anterior à janela de desenvolvimento anunciada. Confirmar com a organização quais elementos preexistentes podem ser reutilizados na submissão; preservar o histórico e declarar a utilização de IA. Não há alegação de elegibilidade, validação pedagógica ou autorização de uso da marca/mascote oficial do evento.
+Na raiz: `python -m http.server 8000` (Windows: `py -m http.server 8000`). Acesse http://localhost:8000. Não é necessário npm para executar. As rotas usam hash.
 
-Referências iniciais: [CVM — risco e retorno](https://www.gov.br/investidor/pt-br/investir/antes-de-investir/entenda-as-caracteristicas-dos-investimentos/risco-e-a-relacao-risco-x-retorno), [CVM — cuidados](https://www.gov.br/investidor/pt-br/investir/cuidados-ao-investir/evitando-problemas). Conteúdo preliminar a revisar.
+Testes de regressão: com Node.js 20+ instalado, `npm test` (nenhuma dependência). Inclui cálculos, regras de desbloqueio, respostas incorretas, conclusão e recompensas. A revisão visual em navegadores/dispositivos reais e os testes com participantes ainda estão pendentes.
+
+## Arquitetura
+
+- `src/worlds.js`: trilha e glossário
+- `src/minigames/content.js`: etapas, perguntas, explicações e dados fictícios
+- `src/minigames/engine.js`: transições e regras puras
+- `src/minigames/view.js`: componentes interativos
+- `src/core/`: estado persistente, navegação e contrato de avaliação
+- `src/pages/views.js`: telas complementares
+- `src/app.js`: controle de eventos e renderização
+- `src/art.js`, `src/styles.css`: ilustrações e design system
+- `tests/game.test.js`: regressões automatizadas
+
+Animações CSS não bloqueantes: portal, materialização de tokens, scanner, mascote, resultados, barras, transições e celebrações. Há suporte a prefers-reduced-motion e classificação por toque/teclado.
+
+## Próximo passo
+
+Implementar pré/pós-teste equivalente, motor adaptativo, atividade aberta com rubrica humana, exportação anônima, validação de acessibilidade, revisão de fontes e testes com participantes. O diagnóstico permanece uma introdução, sem pontuação. O tempo-alvo de 15 minutos ainda precisa ser medido. Não há resultados pedagógicos inventados.
+
+## Origem e transparência
+
+O AprendeInvest original e a adaptação inicial foram prototipados antes da janela anunciada do evento. Preservar o histórico, confirmar a elegibilidade e reutilização do trabalho com a organização e declarar uso de IA. Nenhuma alegação de aprovação pela organização ou validação pedagógica.
+
+Referências iniciais: [CVM — risco e retorno](https://www.gov.br/investidor/pt-br/investir/antes-de-investir/entenda-as-caracteristicas-dos-investimentos/risco-e-a-relacao-risco-x-retorno), [CVM — cuidados](https://www.gov.br/investidor/pt-br/investir/cuidados-ao-investir/evitando-problemas). Conteúdo educacional preliminar; fontes específicas e revisão completa previstas no Passo 3.
