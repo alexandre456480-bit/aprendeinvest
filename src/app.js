@@ -28,7 +28,7 @@ function render(focus=false,gameUpdate=false){
 function go(page,id){const target=href(page,id);if(location.hash===target)render(true);else location.hash=target;}
 function closeDialog(){if(!overlay.innerHTML)return;overlay.innerHTML='';app.inert=false;document.body.classList.remove('modal-open');if(lastFocus?.isConnected)lastFocus.focus();lastFocus=null;}
 function resetDialog(){lastFocus=document.activeElement;overlay.innerHTML='<div class="backdrop"><section class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="reset-title"><h2 id="reset-title">Recomeçar a expedição?</h2><p>O progresso e os selos deste dispositivo serão apagados. Dados da versão anterior não serão alterados.</p><button type="button" class="primary" data-action="confirm-reset">Reiniciar</button><button type="button" class="quiet" data-action="cancel-reset">Cancelar</button></section></div>';app.inert=true;document.body.classList.add('modal-open');overlay.querySelector('[data-action="cancel-reset"]').focus();}
-const numericOps=new Set(['shares','layer','block','allocation','event','answer']);
+const numericOps=new Set(['shares','layer','block','allocation','event','answer','sort-select','sort-place']);
 function handleGame(button){
  if(!session||route.page!=='stage'||session.completed||!canPlay(state,session.id)||button.disabled)return;
  const op=button.dataset.game,raw=button.dataset.value,value=numericOps.has(op)?Number(raw):raw,old=session;
@@ -52,6 +52,9 @@ document.addEventListener('click',e=>{
  case 'confirm-reset':dispatch({type:'reset'});session=null;closeDialog();go('welcome');notify('Percurso reiniciado.');break;
  }
 });
+document.addEventListener('dragstart',e=>{const item=e.target.closest('[data-game="sort-select"]');if(!item||item.disabled||!session)return;e.dataTransfer.setData('text/plain',item.dataset.value);e.dataTransfer.effectAllowed='move';});
+document.addEventListener('dragover',e=>{if(e.target.closest('[data-drop]'))e.preventDefault();});
+document.addEventListener('drop',e=>{const target=e.target.closest('[data-drop]');if(!target||target.disabled||!session)return;e.preventDefault();const raw=e.dataTransfer.getData('text/plain');if(!/^[012]$/.test(raw))return;session=gameReducer(session,{type:'sort-select',value:Number(raw)});handleGame(target);});
 document.addEventListener('keydown',e=>{if(!overlay.innerHTML)return;if(e.key==='Escape'){closeDialog();return;}if(e.key==='Tab'){const nodes=[...overlay.querySelectorAll('button')];if(e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();nodes.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===nodes.at(-1)){e.preventDefault();nodes[0].focus();}}});
 window.addEventListener('hashchange',()=>{closeDialog();const next=parseRoute(location.hash);if(next.page!==route.page||next.id!==route.id)session=null;render(true);});
 render();
