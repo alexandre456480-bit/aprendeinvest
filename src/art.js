@@ -30,3 +30,32 @@ export function art(type){
  };
  return svg(base+(scenes[type]||scenes.seed));
 }
+
+Object.assign(icons,{
+ lab:'<path d="M9 3h6M10 3v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7 15h10"/>',
+ book:'<path d="M12 5C9 3 5 3 3 4v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ shield:'<path d="m12 3 8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+ cube:'<path d="m12 3 8 5v9l-8 5-8-5V8zM4 8l8 5 8-5m-8 5v9"/>',
+ layers:'<path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+ spark:'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/>',
+ flag:'<path d="M5 22V3m0 1c5-4 9 4 15 0v11c-6 4-10-4-15 0"/>',
+ arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>'
+});
+const sceneBase='<ellipse cx="120" cy="159" rx="88" ry="13" fill="#284c42" opacity=".13"/>';
+const glints='<path d="M31 43v16m-8-8h16M204 22v14m-7-7h14" stroke="#e8c46e" stroke-width="3" stroke-linecap="round"/><circle cx="195" cy="75" r="3" fill="#f0cd78"/>';
+const coin=(x,y,s,fill='#f3c767',edge='#b98432',symbol='$')=>'<g transform="translate('+x+' '+y+') scale('+s+')"><ellipse cy="5" rx="24" ry="24" fill="'+edge+'"/><circle r="24" fill="'+fill+'"/><circle r="18" fill="none" stroke="'+edge+'" stroke-width="2" opacity=".5"/><text y="6" text-anchor="middle" font-family="system-ui" font-size="18" font-weight="900" fill="'+edge+'">'+symbol+'</text></g>';
+export function globalArt(type){
+ const objects={
+ portal:'<ellipse cx="120" cy="139" rx="67" ry="17" fill="#226a78"/><ellipse cx="120" cy="134" rx="67" ry="17" fill="#70c5d2"/><ellipse cx="120" cy="81" rx="50" ry="57" fill="#23687c"/><ellipse cx="120" cy="76" rx="45" ry="55" fill="#8ad8df"/><ellipse cx="120" cy="76" rx="30" ry="41" fill="#2b8fa7"/><ellipse cx="120" cy="76" rx="21" ry="33" fill="#b5ece7" opacity=".6"/>'+coin(55,113,.91,'#8ed8a1','#2c9262','R$')+coin(183,63,.93),
+ shares:'<g transform="translate(120 78)"><path d="M0-55 78-8 0 40-78-8Z" fill="#d4eac7"/><path d="M-78-8 0 40V66L-78 17Z" fill="#93b795"/><path d="M78-8 0 40V66L78 17Z" fill="#7ca681"/><g stroke="#f4f9ef" stroke-width="3" stroke-linejoin="round"><path d="M0-55 39-32 0-8-39-32Z" fill="#57b580"/><path d="M39-32 78-8 39 16 0-8Z" fill="#a4cda5"/><path d="M-39-32 0-8-39 16-78-8Z" fill="#a4cda5"/><path d="M0-8 39 16 0 40-39 16Z" fill="#a4cda5"/></g><path d="M0-72 39-49 0-25-39-49Z" fill="#77d298"/><path d="M-39-49 0-25V-8L-39-32Z" fill="#33986a"/><path d="M39-49 0-25V-8L39-32Z" fill="#287e57"/></g>',
+ token:'<g transform="translate(120 82)"><path d="M0-63 55-32V33L0 65-55 33V-32Z" fill="#59459f"/><path d="M0-68 55-37V27L0 59-55 27V-37Z" fill="#9a86dc"/><path d="M0-68 55-37 0-6-55-37Z" fill="#bdacf0"/><path d="M0-6 55-37V27L0 59Z" fill="#7662bf"/><path d="M0-6-55-37V27L0 59Z" fill="#a28de2"/><path d="m0-43 26 15-26 15-26-15zm-26 15v30L0 17 26 2v-30M0-13v30" fill="none" stroke="#f0e8ff" stroke-width="4" stroke-linejoin="round"/></g>',
+ vault:'<g transform="translate(39 48)"><rect y="10" width="154" height="98" rx="23" fill="#1d694e"/><rect width="154" height="98" rx="23" fill="#4db987"/><path d="M10 26h132" stroke="#a5e3b2" stroke-width="4" stroke-linecap="round"/><rect x="100" y="34" width="62" height="37" rx="12" fill="#d4e9b0"/><circle cx="114" cy="52" r="6" fill="#357d58"/><path d="M24 80h40" stroke="#32966c" stroke-width="4" stroke-linecap="round"/></g>'+coin(140,37,.8,'#c2a9f2','#7254b0','T'),
+ ledger:[0,1,2].map((i)=>'<g transform="translate('+(38+i*64)+' '+(69+(i%2)*22)+')"><path d="M0-27 31-10V23L0 41-31 23V-10Z" fill="#5269a9"/><path d="M0-33 31-16 0 2-31-16Z" fill="#c0cdf3"/><path d="M0 2 31-16V17L0 35Z" fill="#778cca"/><path d="M0 2-31-16V17L0 35Z" fill="#98a9df"/><path d="m-10 10 7 7 15-17" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>').join('')+'<path d="m68 91 10 4m54-1 10-4" stroke="#536995" stroke-width="6" stroke-linecap="round"/>',
+ shield:'<path d="M120 20 179 42v46q0 49-59 70-59-21-59-70V42Z" fill="#a65a3b"/><path d="M120 13 179 35v46q0 49-59 70-59-21-59-70V35Z" fill="#e69c72"/><path d="m120 27 44 17v38q0 35-44 55-44-20-44-55V44Z" fill="#f7c59d"/><path d="m94 83 17 17 36-38" fill="none" stroke="#a75d42" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>',
+ medal:'<path d="m79 19 34 8 19 49-35 14zm82 0-34 8-19 49 35 14z" fill="#6c80bc"/><circle cx="120" cy="101" r="50" fill="#ac792d"/><circle cx="120" cy="94" r="50" fill="#efbd55"/><circle cx="120" cy="94" r="40" fill="#ffdb80" stroke="#dba245" stroke-width="3"/><path d="m120 62 9 20 22 3-16 16 4 22-19-11-19 11 4-22-16-16 22-3Z" fill="#c48a31"/>',
+ world:'<ellipse cx="120" cy="143" rx="67" ry="15" fill="#6d9d73"/><circle cx="120" cy="82" r="64" fill="#26738b"/><circle cx="120" cy="76" r="64" fill="#70c5da"/><path d="m70 38 33-19 23 13-9 23 16 13-17 18-21-7-12-20-19-8zm64 53 26-14 19 16-11 26-23 14-14-15zm21-63 25 16 7 19-27-6-13-15Z" fill="#a4d68c"/><ellipse cx="120" cy="76" rx="30" ry="64" fill="none" stroke="#d7f1ef" stroke-width="2" opacity=".55"/><path d="M56 76h128" stroke="#d7f1ef" stroke-width="2" opacity=".55"/><ellipse cx="120" cy="76" rx="93" ry="29" transform="rotate(-24 120 76)" fill="none" stroke="#f5dc9b" stroke-width="3" stroke-dasharray="4 8"/>'+coin(42,119,.8,'#a1e0a5','#388e62','R$')+coin(198,30,.75)
+ };
+ return svg(sceneBase+glints+(objects[type]||objects.world),'0 0 240 180','global-art');
+}
