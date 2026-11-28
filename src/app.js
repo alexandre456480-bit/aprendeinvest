@@ -10,10 +10,10 @@ import {evidence,toCSV} from './core/export.js';
 import {consentView,assessmentView,teachback,reviewView,reviewFeedback,reportView,researchView} from './pages/assessment.js';
 const app=document.querySelector('#app'),overlay=document.querySelector('#overlay'),announce=document.querySelector('#announce');
 let storage;try{storage=window.localStorage;}catch{storage=null;}
-let state=load(storage),route=parseRoute(location.hash),lastFocus=null,session=null,reviewShown=null,clockKey=null,clockStart=null;
+let state=load(storage),route=parseRoute(location.hash),lastFocus=null,session=null,reviewShown=null,clockKey=null,clockStart=null,selectedAnswer=null;
 const notify=message=>{announce.textContent=message;};
 function dispatch(event){state=reducer(state,event);if(!persist(storage,state))notify('Progresso disponível nesta sessão; armazenamento local indisponível.');}
-const pages={welcome,journey,stage,lab:laboratory,wallet,progress:progressPage,glossary:glossaryPage,result:reportView,research:researchView,consent:consentView,diagnostic:s=>assessmentView(s,'pre'),assessment:s=>assessmentView(s,'post'),'teachback-pre':s=>teachback(s,'pre'),'teachback-post':s=>teachback(s,'post'),review:s=>reviewShown?reviewFeedback(reviewShown.id,reviewShown.answer):reviewView(s)};
+const pages={welcome,journey,stage,lab:laboratory,wallet,progress:progressPage,glossary:glossaryPage,result:reportView,research:researchView,consent:consentView,diagnostic:s=>assessmentView(s,'pre',selectedAnswer),assessment:s=>assessmentView(s,'post',selectedAnswer),'teachback-pre':s=>teachback(s,'pre'),'teachback-post':s=>teachback(s,'post'),review:s=>reviewShown?reviewFeedback(reviewShown.id,reviewShown.answer):reviewView(s)};
 function routeGuard(r){
  const p=r.page;
  if(!state.started)return ['welcome','consent','glossary'].includes(p)?r:{page:'consent',id:null};
@@ -95,7 +95,8 @@ document.addEventListener('click',e=>{
  const assessment=e.target.closest('[data-assess]');if(assessment){
   const op=assessment.dataset.assess,value=assessment.dataset.value;
   if(op==='consent'&&!state.started){dispatch({type:'start',participant:participantCode(),consent:value==='yes',now:Date.now()});go('diagnostic');return;}
-  if(op==='answer'&&['diagnostic','assessment'].includes(route.page)){const phase=route.page==='diagnostic'?'pre':'post',q=forms[phase].find(q=>!Object.hasOwn(state.answers[phase],q.id));if(!q)return;dispatch({type:'answer',phase,id:q.id,value:Number(value)});if(isComplete(state,phase))go(phase==='pre'?'teachback-pre':'teachback-post');else render(true);return;}
+  if(op==='choose'&&['diagnostic','assessment'].includes(route.page)){selectedAnswer=Number(value);render();document.querySelector('[data-assess="choose"][data-value="'+selectedAnswer+'"]')?.focus({preventScroll:true});return;}
+  if(op==='answer'&&selectedAnswer!==null&&['diagnostic','assessment'].includes(route.page)){const phase=route.page==='diagnostic'?'pre':'post',q=forms[phase].find(q=>!Object.hasOwn(state.answers[phase],q.id));if(!q)return;dispatch({type:'answer',phase,id:q.id,value:selectedAnswer});selectedAnswer=null;if(isComplete(state,phase))go(phase==='pre'?'teachback-pre':'teachback-post');else render(true);return;}
   if((op==='open'||op==='skip-open')&&['teachback-pre','teachback-post'].includes(route.page)){const phase=route.page==='teachback-pre'?'pre':'post',value=op==='skip-open'?'Ainda não sei explicar.':document.querySelector('#teach-text')?.value;if(!value?.trim()){document.querySelector('#teach-error').textContent='Escreva uma explicação ou escolha Ainda não sei explicar.';return;}flushClock();dispatch({type:'open',phase,value,now:Date.now()});go(phase==='pre'?'journey':'result');return;}
   if(op==='review'&&state.pending){const id=state.pending.id,answer=Number(value);flushClock();dispatch({type:'review',value:answer});if(!state.pending){reviewShown={id,answer};render(true);resumeClock();}return;}
   if(op==='notes'){saveNotes();notify('Observações salvas neste navegador.');return;}
@@ -109,15 +110,16 @@ document.addEventListener('click',e=>{
  case 'start':go(state.finishedAt!==null?'result':state.started?'journey':'consent');break;
  
  case 'reset':resetDialog();break;
+ case 'revoke-research':dispatch({type:'revoke'});render(true);notify('Autorização de pesquisa retirada.');break;
  case 'cancel-reset':closeDialog();break;
- case 'confirm-reset':flushClock();dispatch({type:'reset'});session=null;reviewShown=null;closeDialog();go('welcome');notify('Percurso reiniciado.');break;
+ case 'confirm-reset':flushClock();dispatch({type:'reset'});session=null;reviewShown=null;selectedAnswer=null;closeDialog();go('welcome');notify('Percurso reiniciado.');break;
  }
 });
 document.addEventListener('dragstart',e=>{const item=e.target.closest('[data-game="sort-select"]');if(!item||item.disabled||!session)return;e.dataTransfer.setData('text/plain',item.dataset.value);e.dataTransfer.effectAllowed='move';});
 document.addEventListener('dragover',e=>{if(e.target.closest('[data-drop]'))e.preventDefault();});
 document.addEventListener('drop',e=>{const target=e.target.closest('[data-drop]');if(!target||target.disabled||!session)return;e.preventDefault();const raw=e.dataTransfer.getData('text/plain');if(!/^[012]$/.test(raw))return;session=gameReducer(session,{type:'sort-select',value:Number(raw)});handleGame(target);});
 document.addEventListener('keydown',e=>{if(!overlay.innerHTML)return;if(e.key==='Escape'){closeDialog();return;}if(e.key==='Tab'){const nodes=[...overlay.querySelectorAll('button')];if(e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();nodes.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===nodes.at(-1)){e.preventDefault();nodes[0].focus();}}});
-window.addEventListener('hashchange',()=>{flushClock();closeDialog();const next=parseRoute(location.hash);if(next.page!==route.page||next.id!==route.id)session=null;if(next.page!=='review')reviewShown=null;render(true);resumeClock();});
+window.addEventListener('hashchange',()=>{flushClock();closeDialog();const next=parseRoute(location.hash);if(next.page!==route.page||next.id!==route.id){session=null;selectedAnswer=null;}if(next.page!=='review')reviewShown=null;render(true);resumeClock();});
 document.addEventListener('visibilitychange',()=>{flushClock();if(document.visibilityState!=='hidden')resumeClock();});
 window.addEventListener('pagehide',flushClock);window.addEventListener('pageshow',()=>{if(clockStart===null)resumeClock();});
 render();resumeClock();
