@@ -21,7 +21,7 @@ export function sanitize(raw){
  s.diagnosticSeen=isComplete(s,'pre')&&s.open.pre!==null;
  if(s.diagnosticSeen){for(const stage of stages){if(!Array.isArray(raw.visited)||!raw.visited.includes(stage.id))break;s.visited.push(stage.id);const p=raw.practice?.[stage.id];if(p&&Number.isInteger(p.mistakes)&&p.mistakes>=0)s.practice[stage.id]={mistakes:p.mistakes};}}
  for(const id of s.visited){const r=raw.reviews?.[id];if(r&&revisions[id]&&Number.isInteger(r.answer)&&r.answer>=0&&r.answer<revisions[id].options.length&&Object.keys(s.reviews).length<MAX_REVIEWS)s.reviews[id]={answer:r.answer,correct:r.answer===revisions[id].correct};}
- const pendingId=raw.pending?.id;if(s.diagnosticSeen&&pendingId===stages[s.visited.length]?.id&&Object.keys(s.reviews).length<MAX_REVIEWS&&Number.isInteger(raw.pending.mistakes)&&raw.pending.mistakes>0)s.pending={id:pendingId,mistakes:raw.pending.mistakes};
+ const pendingId=raw.pending?.id;if(s.diagnosticSeen&&pendingId===stages[s.visited.length]?.id&&Object.keys(s.reviews).length<MAX_REVIEWS&&Number.isInteger(raw.pending?.mistakes)&&raw.pending.mistakes>0)s.pending={id:pendingId,mistakes:raw.pending.mistakes};
  if(s.visited.length!==stages.length){s.answers.post={};s.open.post=null;s.ratings.post={};}
  const end=validTime(raw.finishedAt);if(s.visited.length===stages.length&&isComplete(s,'post')&&s.open.post!==null&&end!==null&&end>=s.startedAt)s.finishedAt=end;
  for(const [key,v] of Object.entries(raw.timings||{}))if(routes.has(key)&&Number.isFinite(v)&&v>=0)s.timings[key]=v;
