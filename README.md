@@ -14,7 +14,7 @@ Sete regiões sequenciais, 18 etapas interativas de prática, feedback com novas
 - Risco: R$ 935, R$ 1.080 e resgate indisponível, além de diversificação em três eventos.
 - Missão final: classificar informações e aplicar conceitos em novas perguntas.
 
-A progressão registra conclusão, não comprovação de domínio. Cada região concede 20 XP e um selo uma única vez. Revisões não multiplicam recompensas. O saldo narrativo não muda pelos experimentos de risco, que são independentes. Uma atividade interrompida reinicia; regiões concluídas persistem no navegador. A versão usa chave de armazenamento própria e não converte as prévias do Passo 1 em créditos de conclusão.
+A progressão registra conclusão, não comprovação de domínio. Cada região concede 20 XP e um selo uma única vez. Revisões não multiplicam recompensas. O saldo narrativo não muda pelos experimentos de risco, que são independentes. Uma atividade interrompida reinicia; regiões concluídas persistem no navegador. Cada versão usa chave de armazenamento própria e não converte as prévias do Passo 1 em créditos de conclusão.
 
 ## Executar
 
@@ -23,6 +23,12 @@ Na raiz: `python -m http.server 8000` (Windows: `py -m http.server 8000`). Acess
 Testes de regressão: com Node.js 20+ instalado, `npm test` (nenhuma dependência). Inclui cálculos, regras de desbloqueio, respostas incorretas, conclusão e recompensas. A revisão visual em navegadores/dispositivos reais e os testes com participantes ainda estão pendentes.
 
 ## Arquitetura
+
+- `src/data/assessments.js`: formas paralelas, rubrica e banco de revisões
+- `src/core/learning-engine.js`: pontuação, adaptação, tempo
+- `src/core/export.js`: evidência e CSV protegido contra fórmulas
+- `src/pages/assessment.js`: avaliações, relatório e pesquisa
+- `tests/learning.test.js`: regressões pedagógicas e de privacidade
 
 - `src/worlds.js`: trilha e glossário
 - `src/minigames/content.js`: etapas, perguntas, explicações e dados fictícios
@@ -36,12 +42,23 @@ Testes de regressão: com Node.js 20+ instalado, `npm test` (nenhuma dependênci
 
 Animações CSS não bloqueantes: portal, materialização de tokens, scanner, mascote, resultados, barras, transições e celebrações. Há suporte a prefers-reduced-motion e classificação por toque/teclado.
 
-## Próximo passo
+## Passo 3 — avaliação, adaptação e evidências
 
-Implementar pré/pós-teste equivalente, motor adaptativo, atividade aberta com rubrica humana, exportação anônima, validação de acessibilidade, revisão de fontes e testes com participantes. O diagnóstico permanece uma introdução, sem pontuação. O tempo-alvo de 15 minutos ainda precisa ser medido. Não há resultados pedagógicos inventados.
+- Formas pré/pós com cinco conceitos, perguntas distintas de dificuldade planejada equivalente e opção "Ainda não sei"; confirmação sem feedback durante a avaliação.
+- Duas explicações abertas equivalentes, avaliadas por humano com rubrica de três critérios; não entram no placar objetivo.
+- Revisão adaptativa por região em que ocorreram erros na prática; máximo de duas obrigatórias para proteger a duração. Revisões opcionais após o pós-teste.
+- Resultado real por conceito, acertos antes/depois e diferença em pontos percentuais.
+- Tempo total do início até a entrega final (inclui pausas) e tempo de página visível por etapa. Não há cronômetro regressivo.
+- Modo pesquisa opcional, código aleatório, armazenamento local, notas de observação e exportação CSV/JSON com consentimento. Nenhum envio externo. Uma sessão por navegador; exporte antes de reiniciar. Não inclua informações pessoais em texto livre; cópias exportadas precisam ser geridas pelo pesquisador.
+- Acessibilidade: foco, opções sem cor como único sinal, contraste de botões, preferências de movimento reduzido e controle manual.
+- Glossário com fontes por conceito, incluindo CVM e documentação técnica Ethereum como exemplo de rede.
+
+A chave de estado v3 preserva os dados antigos em separado, mas exige uma nova jornada com diagnóstico: progresso de outras versões não constitui evidência de aprendizagem. A prática interrompida reinicia a região; avaliações confirmadas e regiões concluídas persistem. Não há dados fictícios de participantes. A equivalência planejada dos testes, a duração de 15 minutos, a acessibilidade e o aprendizado precisam ser validados com pessoas reais.
+
+Veja [o protocolo de validação](docs/validation-protocol.md). A versão ainda não foi publicada nem validada com voluntários. A suíte de regressão cobre lógica, mas testes em navegador real continuam necessários.
 
 ## Origem e transparência
 
 O AprendeInvest original e a adaptação inicial foram prototipados antes da janela anunciada do evento. Preservar o histórico, confirmar a elegibilidade e reutilização do trabalho com a organização e declarar uso de IA. Nenhuma alegação de aprovação pela organização ou validação pedagógica.
 
-Referências iniciais: [CVM — risco e retorno](https://www.gov.br/investidor/pt-br/investir/antes-de-investir/entenda-as-caracteristicas-dos-investimentos/risco-e-a-relacao-risco-x-retorno), [CVM — cuidados](https://www.gov.br/investidor/pt-br/investir/cuidados-ao-investir/evitando-problemas). Conteúdo educacional preliminar; fontes específicas e revisão completa previstas no Passo 3.
+Referências iniciais: [CVM — risco e retorno](https://www.gov.br/investidor/pt-br/investir/antes-de-investir/entenda-as-caracteristicas-dos-investimentos/risco-e-a-relacao-risco-x-retorno), [CVM — cuidados](https://www.gov.br/investidor/pt-br/investir/cuidados-ao-investir/evitando-problemas). Fontes específicas por conceito também estão no glossário. Conteúdo educacional sujeito à revisão por especialistas e aos testes com voluntários.
