@@ -86,7 +86,7 @@ function handleGame(button){
  const op=button.dataset.game,raw=button.dataset.value,value=numericOps.has(op)?Number(raw):raw,old=session;
  session=gameReducer(session,{type:op,value});
  if(session===old)return;
- if(session.completed){const earned=!state.visited.includes(session.id),review=needsReview(state,session.id,session.mistakes);dispatch({type:'complete',id:session.id,mistakes:session.mistakes,review});if(state.pending){go('review');return;}session={...session,earned};notify(earned?'Região concluída. Você recebeu 20 XP e um selo.':'Revisão concluída.');render(false,true);document.querySelector('#main')?.focus({preventScroll:true});window.scrollTo(0,0);return;}
+ if(session.completed){const earned=!state.visited.includes(session.id),review=needsReview(state,session.id,session.mistakes);dispatch({type:'complete',id:session.id,mistakes:session.mistakes,attempts:session.attemptLog,review});if(state.pending){go('review');return;}session={...session,earned};notify(earned?'Região concluída. Você recebeu 20 XP e um selo.':'Revisão concluída.');render(false,true);document.querySelector('#main')?.focus({preventScroll:true});window.scrollTo(0,0);return;}
  render(false,true);
  if(op==='next'||op==='retry'){document.querySelector('#main')?.focus({preventScroll:true});window.scrollTo(0,0);return;}
  if(op==='check'){document.querySelector('.game-footer button:not(:disabled)')?.focus({preventScroll:true});return;}
