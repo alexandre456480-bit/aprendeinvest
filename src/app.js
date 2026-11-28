@@ -11,6 +11,8 @@ import {consentView,assessmentView,teachback,reviewView,reviewFeedback,reportVie
 const app=document.querySelector('#app'),overlay=document.querySelector('#overlay'),announce=document.querySelector('#announce');
 let storage;try{storage=window.localStorage;}catch{storage=null;}
 let state=load(storage),route=parseRoute(location.hash),lastFocus=null,session=null,reviewShown=null,clockKey=null,clockStart=null,selectedAnswer=null;
+let motionOff=false;try{motionOff=storage?.getItem('aprendeinvest-motion')==='off';}catch{}
+function applyMotion(){document.documentElement.dataset.motion=motionOff?'off':'auto';for(const b of document.querySelectorAll('[data-action="motion"]'))b.setAttribute('aria-pressed',String(motionOff));}
 const notify=message=>{announce.textContent=message;};
 function dispatch(event){state=reducer(state,event);if(!persist(storage,state))notify('Progresso disponível nesta sessão; armazenamento local indisponível.');}
 const pages={welcome,journey,stage,lab:laboratory,wallet,progress:progressPage,glossary:glossaryPage,result:reportView,research:researchView,consent:consentView,diagnostic:s=>assessmentView(s,'pre',selectedAnswer),assessment:s=>assessmentView(s,'post',selectedAnswer),'teachback-pre':s=>teachback(s,'pre'),'teachback-post':s=>teachback(s,'post'),review:s=>reviewShown?reviewFeedback(reviewShown.id,reviewShown.answer):reviewView(s)};
@@ -71,7 +73,7 @@ function render(focus=false,gameUpdate=false){
    main.innerHTML=body;return;
   }
  }
- app.innerHTML=shell(route.page,state,body);
+ app.innerHTML=shell(route.page,state,body);applyMotion();
  if(focus){window.scrollTo(0,0);document.querySelector('#main')?.focus({preventScroll:true});}
  document.title='AprendeInvest Global · '+({welcome:'Novos horizontes',diagnostic:'Diagnóstico',journey:'Jornada',stage:stages.find(s=>s.id===route.id)?.short,lab:'Laboratório',wallet:'Carteira',progress:'Progresso',glossary:'Glossário',result:'Seu percurso'}[route.page]||'Jornada');
 }
@@ -108,6 +110,7 @@ document.addEventListener('click',e=>{
  const game=e.target.closest('[data-game]');if(game){handleGame(game);return;}
  const button=e.target.closest('[data-action]');if(!button)return;
  switch(button.dataset.action){
+ case 'motion':motionOff=!motionOff;try{storage?.setItem('aprendeinvest-motion',motionOff?'off':'auto');}catch{}applyMotion();break;
  case 'start':go(state.finishedAt!==null?'result':state.started?'journey':'consent');break;
  
  case 'reset':resetDialog();break;
