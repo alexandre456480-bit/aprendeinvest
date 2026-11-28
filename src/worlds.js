@@ -1,0 +1,17 @@
+export const worlds = [
+ {name:'A semente',topic:'Fundamentos do dinheiro',tag:'Toda conquista começa pequena.',color:'#279966',dark:'#15593f',light:'#e3f3d9',scene:'seed',levels:['O que é dinheiro?','Necessidade ou desejo?','Ativos e passivos','Mentalidade financeira','O hábito de poupar','Consumo consciente','Independência financeira','Desafio da semente']},
+ {name:'Primeiros passos',topic:'Organização financeira',tag:'Construa sua base.',color:'#2a9da9',dark:'#17606d',light:'#d9f3ef',scene:'bank',levels:['Seu orçamento','Receitas e despesas','Dívidas','Reserva de emergência','Desafio da base']},
+ {name:'O poder do dinheiro',topic:'Tempo, juros e inflação',tag:'O tempo é seu aliado.',color:'#cf9234',dark:'#80571f',light:'#fff0cc',scene:'coin',levels:['Inflação','Juros simples','Juros compostos','Risco e retorno','Desafio do tempo']},
+ {name:'Fortaleza financeira',topic:'Renda fixa',tag:'Segurança também é estratégia.',color:'#5489cd',dark:'#304f88',light:'#e4ecfc',scene:'bank',levels:['Renda fixa','Tesouro Direto','CDB','LCI e LCA','Liquidez e impostos','Desafio da fortaleza']},
+ {name:'Cidade dos investidores',topic:'Ações e ETFs',tag:'Conheça as empresas por trás dos números.',color:'#8870c4',dark:'#57428c',light:'#eee5ff',scene:'city',levels:['O que é uma ação?','Bolsa de valores','Dividendos','ETFs','Análise de empresas','Desafio da cidade']},
+ {name:'Império imobiliário',topic:'Fundos imobiliários',tag:'Explore o mercado imobiliário.',color:'#c77a54',dark:'#85462f',light:'#fbe9dc',scene:'city',levels:['O que são FIIs?','Fundos de tijolo','Fundos de papel','Indicadores','Riscos','Desafio imobiliário']},
+ {name:'Além das fronteiras',topic:'Investimentos globais',tag:'O mundo é maior que sua carteira.',color:'#399c91',dark:'#21645d',light:'#dff4e9',scene:'globe',levels:['Diversificação global','Câmbio','ETFs internacionais','Risco global','Desafio das fronteiras']},
+ {name:'Mestre investidor',topic:'Estratégia e carteiras',tag:'Junte todas as peças.',color:'#bc8b36',dark:'#72501d',light:'#fff2d5',scene:'trophy',levels:['Objetivos e prazos','Alocação de ativos','Rebalanceamento','Gestão de riscos','Plano de investimentos','Desafio final']}
+];
+export const lesson = [
+ {kind:'intro',title:'Dinheiro é uma ferramenta.',body:'Ele permite trocar bens e serviços, guardar valor e comparar preços. O dinheiro é um meio, não um objetivo por si só.',art:'coin'},
+ {kind:'question',title:'Qual é uma função do dinheiro?',options:['Garantir felicidade','Facilitar trocas','Eliminar todos os riscos'],correct:1,explanation:'O dinheiro facilita trocas e serve como unidade de conta e reserva de valor.',art:'coin'},
+ {kind:'question',title:'Você recebeu R$ 100. Qual escolha ajuda a construir sua reserva?',options:['Guardar uma parte para imprevistos','Gastar tudo sem planejar','Apostar para dobrar o valor'],correct:0,explanation:'Guardar uma parte da renda ajuda a preparar você para imprevistos.',art:'seed'},
+ {kind:'question',title:'R$ 100 compram menos depois que os preços sobem. O que mudou?',options:['O número de reais','O poder de compra','A quantidade de notas'],correct:1,explanation:'Quando os preços aumentam, a mesma quantia tende a comprar menos.',art:'coin'},
+ {kind:'question',title:'Qual é o primeiro passo para cuidar melhor do dinheiro?',options:['Comprar ações imediatamente','Buscar retornos garantidos','Entender receitas e despesas'],correct:2,explanation:'Conhecer o que entra e sai é a base para tomar decisões financeiras.',art:'bank'}
+];
