@@ -1,4 +1,4 @@
-// Roadmap and short interface previews. Full educational interactions follow in step 2.
+// Journey metadata and glossary. Interactive lessons live in minigames/content.js.
 export const stages = [
  {id:'frontiers',name:'Além das fronteiras',short:'Fronteiras',eyebrow:'PORTAL DE MOEDAS',time:1,color:'#348da6',dark:'#206479',light:'#e2f2f6',scene:'portal',concept:'Câmbio',prompt:'Seu dinheiro pode atravessar fronteiras.',body:'Investir no exterior pode envolver outra moeda. Converter reais em dólares não é, por si só, ganhar dinheiro.',action:'Entender a conversão'},
  {id:'shares',name:'O mundo das cotas',short:'Cotas',eyebrow:'CONSTRUTOR DE PATRIMÔNIO',time:1.5,color:'#279966',dark:'#176644',light:'#e4f4dc',scene:'shares',concept:'Cota',prompt:'Uma parte de algo maior.',body:'Uma cota representa uma participação ou direito definido pelas regras do investimento. Não garante retorno nem propriedade direta de cada bem.',action:'Explorar as cotas'},
