@@ -42,3 +42,6 @@ button:disabled{cursor:not-allowed}.game-footer button:disabled,.game-button:dis
 
 .sort-bank,.sort-targets{display:grid;gap:8px}.sort-piece{display:flex;align-items:center;gap:8px;min-height:43px;border:1px solid #e4d9bc;background:#fff7e3;color:#73531f;font-weight:800;font-size:12px;border-radius:11px;padding:10px;text-align:left;cursor:grab}.sort-piece .icon{width:18px;height:18px}.sort-piece.selected{border:2px solid #ad7a2b;background:#fae8bd}.sort-piece:disabled{opacity:.5;cursor:default}.sort-targets{grid-template-columns:repeat(3,minmax(0,1fr))}.sort-target{display:grid;gap:6px;min-height:75px;align-content:center;border:2px dashed #d6c9a7;border-radius:12px;background:#fffdf5;padding:6px;overflow-wrap:anywhere}.sort-target b{font-size:12px}.sort-target small{font-size:10px;color:#6b705e}.sort-target.filled{border-style:solid;border-color:#a2c7a2;background:#e7f3df;animation:reward-pop .3s both}.sort-target.filled small{color:#285f40}
 @media(prefers-reduced-motion:reduce){.sort-target.filled{animation:none!important}}
+
+.step-arriving .game-step{animation:screen-enter .28s cubic-bezier(.2,.75,.3,1) both}
+@media(prefers-reduced-motion:reduce){.step-arriving .game-step{animation:none!important}}
