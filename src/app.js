@@ -1,7 +1,7 @@
 import {stages} from './worlds.js';
 import {load,persist,reducer,nextStage,canPlay} from './core/state.js';
 import {parseRoute,href} from './core/navigation.js';
-import {shell,welcome,diagnostic,journey,stage,laboratory,wallet,progressPage,glossaryPage,result} from './pages/views.js';
+import {shell,welcome,journey,stage,laboratory,wallet,progressPage,glossaryPage} from './pages/views.js';
 import {newSession,gameReducer} from './minigames/engine.js';
 import {gameView} from './minigames/view.js';
 import {forms,revisions} from './data/assessments.js';
@@ -15,7 +15,7 @@ let motionOff=false;try{motionOff=storage?.getItem('aprendeinvest-motion')==='of
 function applyMotion(){document.documentElement.dataset.motion=motionOff?'off':'auto';for(const b of document.querySelectorAll('[data-action="motion"]'))b.setAttribute('aria-pressed',String(motionOff));}
 const notify=message=>{announce.textContent=message;};
 function dispatch(event){state=reducer(state,event);if(!persist(storage,state))notify('Progresso disponível nesta sessão; armazenamento local indisponível.');}
-const pages={welcome,journey,stage,lab:laboratory,wallet,progress:progressPage,glossary:glossaryPage,result:reportView,research:researchView,consent:consentView,diagnostic:s=>assessmentView(s,'pre',selectedAnswer),assessment:s=>assessmentView(s,'post',selectedAnswer),'teachback-pre':s=>teachback(s,'pre'),'teachback-post':s=>teachback(s,'post'),review:s=>reviewShown?reviewFeedback(reviewShown.id,reviewShown.answer):reviewView(s)};
+const pages={welcome,journey,stage,lab:laboratory,wallet,progress:progressPage,glossary:glossaryPage,result:reportView,research:researchView,consent:consentView,diagnostic:s=>assessmentView(s,'pre',selectedAnswer),assessment:s=>assessmentView(s,'post',selectedAnswer),'teachback-pre':s=>teachback(s,'pre'),'teachback-post':s=>teachback(s,'post'),review:s=>reviewShown?reviewFeedback(reviewShown.id,reviewShown.answer,s):reviewView(s)};
 function routeGuard(r){
  const p=r.page;
  if(!state.started)return ['welcome','consent'].includes(p)?r:{page:'consent',id:null};
@@ -75,7 +75,7 @@ function render(focus=false,gameUpdate=false){
  }
  app.innerHTML=shell(route.page,state,body);applyMotion();
  if(focus){window.scrollTo(0,0);document.querySelector('#main')?.focus({preventScroll:true});}
- document.title='AprendeInvest Global · '+({welcome:'Novos horizontes',diagnostic:'Diagnóstico',journey:'Jornada',stage:stages.find(s=>s.id===route.id)?.short,lab:'Laboratório',wallet:'Carteira',progress:'Progresso',glossary:'Glossário',result:'Seu percurso'}[route.page]||'Jornada');
+ document.title='AprendeInvest Global · '+({welcome:'Novos horizontes',consent:'Antes de começar',assessment:'Avaliação final','teachback-pre':'Explicação inicial','teachback-post':'Explicação final',review:'Revisão adaptativa',research:'Modo pesquisa',diagnostic:'Diagnóstico',journey:'Jornada',stage:stages.find(s=>s.id===route.id)?.short,lab:'Laboratório',wallet:'Carteira',progress:'Progresso',glossary:'Glossário',result:'Seu percurso'}[route.page]||'Jornada');
 }
 function go(page,id){const target=href(page,id);if(location.hash===target){render(true);if(clockStart===null)resumeClock();}else location.hash=target;}
 function closeDialog(){if(!overlay.innerHTML)return;overlay.innerHTML='';app.inert=false;document.body.classList.remove('modal-open');if(lastFocus?.isConnected)lastFocus.focus();lastFocus=null;}
