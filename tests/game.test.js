@@ -21,8 +21,10 @@ test('every minigame can be finished; wrong answers and skipped steps cannot adv
  for(const {id} of stages){
   let s=newSession(id);
   for(const step of games[id].steps){
-   assert.equal(currentStep(s),step);assert.equal(act(s,'next'),s);
+   assert.equal(currentStep(s),step);if(step.type!=='teach')assert.equal(act(s,'next'),s);
    switch(step.type){
+    case 'teach':assert.match(gameView(state,id,s),/GUARDE ISSO/);assert.ok(!gameView(state,id,s).includes('data-game="answer"'));break;
+    case 'risk-demo':assert.equal(ready(s),false);s=act(s,'reveal');assert.match(gameView(state,id,s),/O que aconteceu/);break;
     case 'convert':s=act(s,'convert');break;
     case 'shares':s=act(s,'shares',3);assert.equal(ready(s),false);s=act(s,'shares',2);break;
     case 'token':assert.equal(act(s,'mint'),s);for(let i=0;i<3;i++)s=act(s,'layer',i);s=act(s,'mint');break;
@@ -37,4 +39,8 @@ test('every minigame can be finished; wrong answers and skipped steps cannot adv
   assert.equal(s.completed,true);state=reducer(state,{type:'complete',id});assert.match(gameView(state,id,{...s,earned:true}),/\+20 XP/);assert.match(gameView(state,id,{...s,earned:false}),/Já conquistado/);
  }
  assert.equal(xp(state),140);
+});
+
+test('every region teaches before interactions; practice is reduced and risk examples are explanatory',()=>{
+ let teachings=0,questions=0,demos=0;for(const {id} of stages){const steps=games[id].steps;assert.equal(steps[0].type,'teach');const firstPractice=steps.findIndex(s=>s.type!=='teach');assert.ok(firstPractice>=1);assert.ok(steps.slice(firstPractice).every(s=>s.type!=='teach'));teachings+=firstPractice;questions+=steps.filter(s=>s.type==='question'||s.type==='risk').length;demos+=steps.filter(s=>s.type==='risk-demo').length;}assert.equal(teachings,13);assert.equal(questions,5);assert.equal(demos,3);
 });
