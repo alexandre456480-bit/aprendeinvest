@@ -9,7 +9,7 @@ export const forms={
  item('a4','records','Um registro em blockchain mostra que um token foi transferido. O que isso demonstra?',['Que o investimento é seguro','Que aquela movimentação foi registrada','Que o ativo físico existe'],1),
  item('a5','risk','Uma cota mantém seu preço em dólares, mas o dólar cai em reais. O valor em reais pode cair?',['Sim, por causa do câmbio','Não, pois a cota não mudou de preço','Não, se houver registro digital'],0)],
  post:[
- item('b1','shares','Um patrimônio fictício tem 20 cotas iguais. Ana compra duas. O que isso representa?',['Direito a um lucro garantido','Propriedade direta de cada bem','Uma participação de 10%, conforme as regras'],2),
+ item('b1','shares','Um patrimônio fictício tem 20 cotas iguais. Ana compra duas. O que isso representa?',['Direito a um lucro garantido','Propriedade direta de cada bem','Uma participação conforme as regras do patrimônio'],2),
  item('b2','tokens','Uma empresa representa direitos de um investimento com tokens. O que o token faz?',['Elimina a possibilidade de prejuízo','Representa digitalmente os direitos definidos','Comprova sozinho a existência do ativo'],1),
  item('b3','wallet','Rafa recebe tokens e usa uma carteira. Para que servem as chaves de acesso?',['Para acessar ou controlar os tokens','Para assegurar liquidez imediata','Para garantir que o ativo valorize'],0),
  item('b4','records','Uma rede registra a emissão de duas cotas digitais. O que pode ser verificado nesse registro?',['A qualidade do investimento','A existência de todos os bens fora da rede','A emissão registrada na rede'],2),
