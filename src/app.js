@@ -16,10 +16,11 @@ function dispatch(event){state=reducer(state,event);if(!persist(storage,state))n
 const pages={welcome,journey,stage,lab:laboratory,wallet,progress:progressPage,glossary:glossaryPage,result:reportView,research:researchView,consent:consentView,diagnostic:s=>assessmentView(s,'pre',selectedAnswer),assessment:s=>assessmentView(s,'post',selectedAnswer),'teachback-pre':s=>teachback(s,'pre'),'teachback-post':s=>teachback(s,'post'),review:s=>reviewShown?reviewFeedback(reviewShown.id,reviewShown.answer):reviewView(s)};
 function routeGuard(r){
  const p=r.page;
- if(!state.started)return ['welcome','consent','glossary'].includes(p)?r:{page:'consent',id:null};
+ if(!state.started)return ['welcome','consent'].includes(p)?r:{page:'consent',id:null};
  if(!state.diagnosticSeen){const target=isComplete(state,'pre')?'teachback-pre':'diagnostic';return {page:target,id:null};}
  if(state.pending)return {page:'review',id:null};
  if(p==='review'&&!reviewShown)return {page:'journey',id:null};
+ if(state.finishedAt===null&&Object.keys(state.answers.post).length>0)return {page:isComplete(state,'post')?'teachback-post':'assessment',id:null};
  if(['consent','diagnostic','teachback-pre'].includes(p))return {page:'journey',id:null};
  if(['assessment','teachback-post','result'].includes(p)){
   if(state.finishedAt!==null)return {page:'result',id:null};
@@ -76,7 +77,7 @@ function render(focus=false,gameUpdate=false){
 }
 function go(page,id){const target=href(page,id);if(location.hash===target){render(true);if(clockStart===null)resumeClock();}else location.hash=target;}
 function closeDialog(){if(!overlay.innerHTML)return;overlay.innerHTML='';app.inert=false;document.body.classList.remove('modal-open');if(lastFocus?.isConnected)lastFocus.focus();lastFocus=null;}
-function resetDialog(){lastFocus=document.activeElement;overlay.innerHTML='<div class="backdrop"><section class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="reset-title"><h2 id="reset-title">Recomeçar a expedição?</h2><p>O progresso e os selos deste dispositivo serão apagados. Dados da versão anterior não serão alterados.</p><button type="button" class="primary" data-action="confirm-reset">Reiniciar</button><button type="button" class="quiet" data-action="cancel-reset">Cancelar</button></section></div>';app.inert=true;document.body.classList.add('modal-open');overlay.querySelector('[data-action="cancel-reset"]').focus();}
+function resetDialog(){lastFocus=document.activeElement;overlay.innerHTML='<div class="backdrop"><section class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="reset-title"><h2 id="reset-title">Recomeçar a expedição?</h2><p>As respostas, os tempos, o progresso e os selos desta sessão serão apagados. Arquivos já exportados e dados da versão anterior não serão alterados.</p><button type="button" class="primary" data-action="confirm-reset">Reiniciar</button><button type="button" class="quiet" data-action="cancel-reset">Cancelar</button></section></div>';app.inert=true;document.body.classList.add('modal-open');overlay.querySelector('[data-action="cancel-reset"]').focus();}
 const numericOps=new Set(['shares','layer','block','allocation','event','answer','sort-select','sort-place']);
 function handleGame(button){
  if(!session||route.page!=='stage'||session.completed||!canPlay(state,session.id)||button.disabled)return;
@@ -95,7 +96,7 @@ document.addEventListener('click',e=>{
  const assessment=e.target.closest('[data-assess]');if(assessment){
   const op=assessment.dataset.assess,value=assessment.dataset.value;
   if(op==='consent'&&!state.started){dispatch({type:'start',participant:participantCode(),consent:value==='yes',now:Date.now()});go('diagnostic');return;}
-  if(op==='choose'&&['diagnostic','assessment'].includes(route.page)){selectedAnswer=Number(value);render();document.querySelector('[data-assess="choose"][data-value="'+selectedAnswer+'"]')?.focus({preventScroll:true});return;}
+  if(op==='choose'&&['diagnostic','assessment'].includes(route.page)){if(!/^[0-3]$/.test(value))return;selectedAnswer=Number(value);render();document.querySelector('[data-assess="choose"][data-value="'+selectedAnswer+'"]')?.focus({preventScroll:true});return;}
   if(op==='answer'&&selectedAnswer!==null&&['diagnostic','assessment'].includes(route.page)){const phase=route.page==='diagnostic'?'pre':'post',q=forms[phase].find(q=>!Object.hasOwn(state.answers[phase],q.id));if(!q)return;dispatch({type:'answer',phase,id:q.id,value:selectedAnswer});selectedAnswer=null;if(isComplete(state,phase))go(phase==='pre'?'teachback-pre':'teachback-post');else render(true);return;}
   if((op==='open'||op==='skip-open')&&['teachback-pre','teachback-post'].includes(route.page)){const phase=route.page==='teachback-pre'?'pre':'post',value=op==='skip-open'?'Ainda não sei explicar.':document.querySelector('#teach-text')?.value;if(!value?.trim()){document.querySelector('#teach-error').textContent='Escreva uma explicação ou escolha Ainda não sei explicar.';return;}flushClock();dispatch({type:'open',phase,value,now:Date.now()});go(phase==='pre'?'journey':'result');return;}
   if(op==='review'&&state.pending){const id=state.pending.id,answer=Number(value);flushClock();dispatch({type:'review',value:answer});if(!state.pending){reviewShown={id,answer};render(true);resumeClock();}return;}
