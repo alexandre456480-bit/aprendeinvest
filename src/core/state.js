@@ -11,7 +11,7 @@ export function reducer(state,event){
  switch(event.type){
  case 'start':return {...state,started:true,updatedAt:new Date().toISOString()};
  case 'diagnostic':return {...state,started:true,diagnosticSeen:true,updatedAt:new Date().toISOString()};
- case 'visit':if(!stages.some(s=>s.id===event.id))return state;return {...state,visited:[...new Set([...state.visited,event.id])],updatedAt:new Date().toISOString()};
+ case 'visit':if(!stages.some(s=>s.id===event.id))return state;return {...state,started:true,visited:[...new Set([...state.visited,event.id])],updatedAt:new Date().toISOString()};
  case 'reset':return initial();
  default:return state;
  }
