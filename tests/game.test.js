@@ -1,21 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {stages} from '../src/worlds.js';
+import {forms} from '../src/data/assessments.js';
 import {initial,reducer,canPlay,xp,sanitize} from '../src/core/state.js';
 import {games,sortItems,riskValue,diversifiedValue,events} from '../src/minigames/content.js';
 import {newSession,currentStep,ready,gameReducer} from '../src/minigames/engine.js';
 import {gameView} from '../src/minigames/view.js';
 const act=(s,type,value)=>gameReducer(s,{type,value});
+function prepared(){let s=reducer(initial(),{type:'start',participant:'PABC123',now:1000});for(const q of forms.pre)s=reducer(s,{type:'answer',phase:'pre',id:q.id,value:q.correct});return reducer(s,{type:'open',phase:'pre',value:'Exemplo de teste'});}
 test('financial scenarios use multiplicative FX and market returns',()=>{
  assert.equal(riskValue(10,-15),935);assert.equal(riskValue(-10,20),1080);assert.equal(diversifiedValue(50,events[2]),825);
 });
 test('completion is sequential and rewards are idempotent',()=>{
- let state=initial();assert.equal(canPlay(state,'tokens'),false);assert.equal(reducer(state,{type:'complete',id:'tokens'}),state);
+ let state=prepared();assert.equal(canPlay(state,'tokens'),false);assert.equal(reducer(state,{type:'complete',id:'tokens'}),state);
  for(const {id} of stages)state=reducer(state,{type:'complete',id});
  assert.equal(xp(state),140);assert.equal(reducer(state,{type:'complete',id:'frontiers'}),state);assert.deepEqual(sanitize({visited:['tokens']}).visited,[]);
 });
 test('every minigame can be finished; wrong answers and skipped steps cannot advance',()=>{
- let state=initial();
+ let state=prepared();
  for(const {id} of stages){
   let s=newSession(id);
   for(const step of games[id].steps){
