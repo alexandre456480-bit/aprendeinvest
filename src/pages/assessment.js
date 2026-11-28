@@ -1,3 +1,4 @@
+import {stages} from '../worlds.js';
 import {forms,openPrompts,rubric,revisions} from '../data/assessments.js';
 import {report,elapsedSeconds,activeSeconds,formatTime,reviewScore} from '../core/learning-engine.js';
 import {icon,globalArt,mascot} from '../art.js';
@@ -19,8 +20,8 @@ export function reviewView(state){
  const r=revisions[state.pending.id];
  return '<section class="assessment-card adaptive-card">'+scene('seed')+'<span class="eyebrow">REVISÃO RÁPIDA · ADAPTATIVA</span><h1>'+esc(r.title)+'</h1><p>'+esc(r.prompt)+'</p><div class="assessment-options">'+r.options.map((x,i)=>btn(x,'review',i,'assessment-option')).join('')+'</div><small>Uma situação diferente para reforçar o conceito. Esta atividade não altera a nota do pré ou pós-teste.</small></section>';
 }
-export function reviewFeedback(id,answer){
- const r=revisions[id];return '<section class="assessment-card adaptive-card">'+scene('medal')+'<span class="eyebrow">DESCOBERTA REGISTRADA</span><h1>'+(answer===r.correct?'Muito bem!':'Agora você sabe.')+'</h1><p>'+esc(r.why)+'</p>'+link('Continuar a expedição','journey',null,'primary','arrow')+'</section>';
+export function reviewFeedback(id,answer,state){
+ const r=revisions[id],next=stages.find(s=>!state.visited.includes(s.id));return '<section class="assessment-card adaptive-card">'+scene('medal')+'<span class="eyebrow">DESCOBERTA REGISTRADA</span><h1>'+(answer===r.correct?'Muito bem!':'Agora você sabe.')+'</h1><p>'+esc(r.why)+'</p><div class="earned-strip"><span>'+icon('bolt')+' <b>+20 XP</b></span><span>'+icon('star')+' <b>+1 selo</b></span></div>'+link(next?'Próxima região':'Avaliação final',next?'stage':'assessment',next?.id,'primary','arrow')+link('Voltar à jornada','journey',null,'quiet','left')+'</section>';
 }
 export function reportView(state){
  if(!state.finishedAt)return '<section class="assessment-card">'+scene('medal')+'<h1>Sua jornada continua.</h1><p>Conclua as regiões e a avaliação final para comparar seu aprendizado.</p>'+link('Continuar','journey',null,'primary','arrow')+'</section>';
