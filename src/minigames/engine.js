@@ -1,11 +1,13 @@
 import {games,sortItems} from './content.js';
-export const newSession=id=>({id,index:0,converted:false,shares:0,layers:[],minted:false,custody:null,received:false,blocks:[],activeBlock:null,allocation:50,allocationChanged:false,events:[],activeEvent:0,answer:null,checked:false,mistakes:0,attemptLog:[],sortSelected:null,sortPlaced:[],sortError:false,completed:false});
+export const newSession=id=>({id,index:0,converted:false,shares:0,layers:[],minted:false,custody:null,received:false,blocks:[],activeBlock:null,allocation:50,allocationChanged:false,events:[],activeEvent:0,answer:null,checked:false,mistakes:0,attemptLog:[],revealed:[],sortSelected:null,sortPlaced:[],sortError:false,completed:false});
 export const currentStep=s=>games[s.id]?.steps[s.index];
 const add=(xs,x)=>xs.includes(x)?xs:[...xs,x];
 const choiceStep=step=>step?.type==='question'||step?.type==='risk';
 export function ready(s){
  const step=currentStep(s);
  switch(step?.type){
+ case 'teach':return true;
+ case 'risk-demo':return s.revealed.includes(s.index);
  case 'sort':return s.sortPlaced.length===sortItems.length;
  case 'convert':return s.converted;
  case 'shares':return s.shares===2;
@@ -21,6 +23,7 @@ export function gameReducer(s,e){
  if(!s||s.completed)return s;
  const step=currentStep(s),type=step?.type;
  switch(e.type){
+ case 'reveal':return type==='risk-demo'?{...s,revealed:add(s.revealed,s.index)}:s;
  case 'sort-select':return type==='sort'&&[0,1,2].includes(e.value)&&!s.sortPlaced.includes(e.value)?{...s,sortSelected:e.value,sortError:false}:s;
  case 'sort-place':{if(type!=='sort'||s.sortSelected===null||![0,1,2].includes(e.value))return s;const good=sortItems[s.sortSelected].target===e.value;return {...s,sortPlaced:good?add(s.sortPlaced,s.sortSelected):s.sortPlaced,sortSelected:good?null:s.sortSelected,sortError:!good,mistakes:s.mistakes+(good?0:1),attemptLog:[...s.attemptLog,{step:s.index,type:'sort',value:e.value,correct:good}]};}
  case 'convert':return type==='convert'?{...s,converted:true}:s;

@@ -1,17 +1,17 @@
 import {stages} from '../worlds.js';
 import {forms,rubric,revisions} from '../data/assessments.js';
 import {isComplete,MAX_REVIEWS} from './learning-engine.js';
-export const KEY='aprendeinvest-global-learning-v3';
+export const KEY='aprendeinvest-global-guide-v4';
 export const XP_PER_STAGE=20;
 const blank=()=>({pre:{},post:{}});
-export const initial=()=>({version:3,started:false,visited:[],diagnosticSeen:false,startedAt:null,finishedAt:null,participant:'',consent:false,answers:blank(),open:{pre:null,post:null},ratings:blank(),practice:{},reviews:{},pending:null,timings:{},feedback:null,observation:'',adjustment:''});
+export const initial=()=>({version:4,started:false,visited:[],diagnosticSeen:false,startedAt:null,finishedAt:null,participant:'',consent:false,answers:blank(),open:{pre:null,post:null},ratings:blank(),practice:{},reviews:{},pending:null,timings:{},feedback:null,observation:'',adjustment:''});
 const safeText=(v,max=1000)=>typeof v==='string'?v.slice(0,max):'';
 const safeAttempts=xs=>Array.isArray(xs)?xs.filter(a=>a&&Number.isInteger(a.step)&&a.step>=0&&a.step<20&&['question','risk','sort'].includes(a.type)&&Number.isInteger(a.value)&&a.value>=0&&a.value<4&&typeof a.correct==='boolean').slice(0,250).map(a=>({step:a.step,type:a.type,value:a.value,correct:a.correct})):[];
 const validTime=v=>Number.isFinite(v)&&v>=0?v:null;
 const validCode=v=>typeof v==='string'&&/^P[0-9A-F]{6}$/.test(v);
 const routes=new Set(['diagnostic','assessment','teachback-pre','teachback-post',...stages.map(s=>'stage/'+s.id),...stages.map(s=>'review/'+s.id),'journey','lab','wallet','progress','glossary','result']);
 export function sanitize(raw){
- const s=initial();if(!raw||typeof raw!=='object'||raw.version!==3)return s;
+ const s=initial();if(!raw||typeof raw!=='object'||raw.version!==4)return s;
  s.startedAt=validTime(raw.startedAt);s.started=raw.started===true&&s.startedAt!==null;s.consent=raw.consent===true;s.participant=validCode(raw.participant)?raw.participant:'';
  if(!s.started||!s.participant)return initial();
  for(const phase of ['pre','post']){
