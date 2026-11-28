@@ -19,7 +19,24 @@ function render(focus=false,gameUpdate=false){
  }else{session=null;body=(pages[route.page]||welcome)(state,route.id);}
  if(gameUpdate){
   const main=document.querySelector('#main');
-  if(main){main.innerHTML=body;return;}
+  if(main){
+   const existing=main.querySelector('.game-layout'),template=document.createElement('template');
+   template.innerHTML=body;
+   const incoming=template.content.querySelector('.game-layout');
+   if(existing&&incoming){
+    const oldPanel=existing.querySelector('.game-panel'),nextPanel=incoming.querySelector('.game-panel');
+    if(oldPanel&&nextPanel){
+     if(oldPanel.querySelector('[data-step]')?.dataset.step!==nextPanel.querySelector('[data-step]')?.dataset.step)nextPanel.classList.add('step-arriving');
+     oldPanel.replaceWith(nextPanel);
+     const oldCapi=existing.querySelector('.game-capi'),newCapi=incoming.querySelector('.game-capi');
+     if(oldCapi&&newCapi&&oldCapi.innerHTML!==newCapi.innerHTML)oldCapi.innerHTML=newCapi.innerHTML;
+     const oldBubble=existing.querySelector('.capi-bubble'),newBubble=incoming.querySelector('.capi-bubble');
+     if(oldBubble&&newBubble)oldBubble.textContent=newBubble.textContent;
+     return;
+    }
+   }
+   main.innerHTML=body;return;
+  }
  }
  app.innerHTML=shell(route.page,state,body);
  if(focus){window.scrollTo(0,0);document.querySelector('#main')?.focus({preventScroll:true});}
