@@ -42,5 +42,5 @@ test('every minigame can be finished; wrong answers and skipped steps cannot adv
 });
 
 test('every region teaches before interactions; practice is reduced and risk examples are explanatory',()=>{
- let teachings=0,questions=0,demos=0;for(const {id} of stages){const steps=games[id].steps;assert.equal(steps[0].type,'teach');const firstPractice=steps.findIndex(s=>s.type!=='teach');assert.ok(firstPractice>=1);assert.ok(steps.slice(firstPractice).every(s=>s.type!=='teach'));teachings+=firstPractice;questions+=steps.filter(s=>s.type==='question'||s.type==='risk').length;demos+=steps.filter(s=>s.type==='risk-demo').length;}assert.equal(teachings,13);assert.equal(questions,5);assert.equal(demos,3);
+ let teachings=0,questions=0,demos=0;for(const {id} of stages){const steps=games[id].steps;assert.equal(steps[0].type,'teach');const firstPractice=steps.findIndex(s=>s.type!=='teach');assert.ok(firstPractice>=1);assert.ok(steps.slice(firstPractice).every(s=>s.type!=='teach'));teachings+=firstPractice;questions+=steps.filter(s=>s.type==='question'||s.type==='risk').length;demos+=steps.filter(s=>s.type==='risk-demo').length;}assert.equal(teachings,13);assert.equal(questions,6);assert.equal(demos,3);
 });

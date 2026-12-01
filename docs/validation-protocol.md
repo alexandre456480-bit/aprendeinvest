@@ -35,3 +35,11 @@ A equivalência das duas formas é planejada por conceito, não psicometricament
 - Evidências de pelo menos três voluntários autorizados e melhorias documentadas.
 - README, fontes, limitações, histórico e declaração de IA.
 - Confirmação de elegibilidade e regras de propriedade intelectual junto à organização.
+
+## Validação da Lina Escolar e das intervenções
+
+- Organize as sessões por modalidade e versão. Para a modalidade escolar, alinhe com a escola e com os responsáveis os procedimentos aplicáveis antes da realização ou transferência de arquivos.
+- Na Lina Escolar, a reflexão é oral ou individual. Pule a etapa de rubrica de pesquisa e use somente as respostas objetivas e métricas autorizadas.
+- Observe se o exemplo alternativo ajuda a aplicar a ideia em outro contexto. Registre quantas intervenções foram apresentadas, verificadas e acertadas. Trate erros como hipóteses para discussão.
+- Importe apenas arquivos autorizados. Confira rejeição de duplicados e de formatos incompatíveis e use a opção de limpar dados quando terminar. Revogar a exportação não apaga cópias já entregues.
+- Comunique tamanho da amostra, versão, tempos e limites. As médias agregadas comparam itens fixos do mesmo currículo. Um piloto sem grupo de controle não estabelece causalidade.

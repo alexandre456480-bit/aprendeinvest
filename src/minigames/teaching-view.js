@@ -1,5 +1,6 @@
 import {icon,globalArt} from '../art.js';
 import {esc} from '../components/ui.js';
+import {schoolTeaching} from '../data/school.js';
 import {teaching} from '../data/teaching.js';
 const art=(key)=>'<div class="teach-art">'+globalArt(key)+'</div>';
 const tile=(key,label,desc)=>'<div class="teach-tile">'+icon(key)+'<b>'+esc(label)+'</b><small>'+esc(desc)+'</small></div>';
@@ -19,6 +20,6 @@ const diagram=(key)=>{
 export function teachingView(step){
  return '<div class="teach-card"><p class="teach-lead">'+esc(step.lead)+'</p><div class="teach-visual">'+diagram(step.visual)+'</div><div class="teach-parts">'+step.parts.map(([label,body])=>'<div><h2>'+esc(label)+'</h2><p>'+esc(body)+'</p></div>').join('')+'</div><div class="teach-remember">'+icon('spark')+'<div><small>GUARDE ISSO</small><p>'+esc(step.remember)+'</p></div></div></div>';
 }
-export function teachingRecap(id){
- return '<details class="teach-recap"><summary>'+icon('book')+' Rever o que aprendi</summary>'+teaching[id].map(c=>'<div><h3>'+esc(c.title)+'</h3><p>'+esc(c.lead)+'</p>'+c.parts.map(([a,b])=>'<p><b>'+esc(a)+':</b> '+esc(b)+'</p>').join('')+'<p class="recap-remember">'+esc(c.remember)+'</p></div>').join('')+'</details>';
+export function teachingRecap(id,mode){
+ return '<details class="teach-recap"><summary>'+icon('book')+' Rever o que aprendi</summary>'+(mode==='school'?schoolTeaching:teaching)[id].map(c=>'<div><h3>'+esc(c.title)+'</h3><p>'+esc(c.lead)+'</p>'+c.parts.map(([a,b])=>'<p><b>'+esc(a)+':</b> '+esc(b)+'</p>').join('')+'<p class="recap-remember">'+esc(c.remember)+'</p></div>').join('')+'</details>';
 }

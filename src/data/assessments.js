@@ -24,12 +24,3 @@ export const rubric=[
  {id:'record',label:'Explica que o registro não garante segurança ou retorno'},
  {id:'risk',label:'Cita um mecanismo concreto de perda (câmbio, mercado, liquidez ou emissor)'}
 ];
-export const revisions={
- frontiers:{title:'Outra moeda, outro valor',prompt:'US$ 100 continuam US$ 100, mas o dólar cai. O valor em reais pode diminuir?',options:['Sim','Não','Apenas se o token desaparecer'],correct:0,why:'A moeda de conversão também influencia o valor em reais.'},
- shares:{title:'Uma parte, não uma promessa',prompt:'Se uma cota representa 5% de um fundo, o lucro é garantido?',options:['Sim','Não, a participação não garante retorno','Sim, se for digital'],correct:1,why:'Participação e desempenho são coisas diferentes.'},
- tokens:{title:'O certificado não é o patrimônio',prompt:'Um token descreve um imóvel. O que ainda é necessário verificar?',options:['Só a cor do token','Nada, já existe um registro','Documentos, direitos e existência do ativo'],correct:2,why:'A representação não prova, por si só, o ativo subjacente.'},
- wallet:{title:'Quem tem acesso?',prompt:'Em autocustódia, perder as chaves pode causar o quê?',options:['Perda de acesso aos tokens','Retorno garantido','Resgate automático'],correct:0,why:'O controle das credenciais é parte do risco de acesso.'},
- records:{title:'Registro não é garantia',prompt:'Uma transferência confirmada prova que a empresa consegue pagar suas dívidas?',options:['Sim','Não, prova apenas o evento registrado','Sim, se houver vários blocos'],correct:1,why:'Para saber se a empresa consegue pagar suas contas, é preciso consultar outras informações.'},
- risk:{title:'Preço e liquidez',prompt:'Uma cota tem preço estimado, mas não há comprador. É possível resgatá-la imediatamente?',options:['Sempre','Sim, se for tokenizada','Não necessariamente'],correct:2,why:'Ter valor estimado não significa que exista liquidez imediata.'},
- final:{title:'Conecte as descobertas',prompt:'Qual informação é indispensável além do token?',options:['Documentos e condições do investimento','Apenas o símbolo digital','Apenas a quantidade de blocos'],correct:0,why:'Os direitos, riscos e regras não são garantidos pelo token.'}
-};
