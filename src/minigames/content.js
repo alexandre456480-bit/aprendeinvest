@@ -1,14 +1,33 @@
 // All values are fictional. Practice questions are not the pre/post assessment.
 import {teaching} from '../data/teaching.js';
-const q=(title,options,correct,why)=>({title,options,correct,why});
-const practice={
- frontiers:{steps:[{type:'convert',title:'Atravesse o portal',hint:'Converta R$ 1.000 no câmbio fictício de R$ 5 por dólar.'},{type:'question',...q('Você ganhou dinheiro só por converter?', ['Sim, agora tenho dólares','Não, apenas mudei a moeda','Sim, o dólar sempre valoriza'],1,'R$ 1.000 equivalem a US$ 200 nesse exemplo. A conversão não cria lucro. Na vida real existem custos.')} ]},
- shares:{steps:[{type:'shares',title:'Monte sua participação',hint:'O patrimônio fictício tem 10 cotas iguais de US$ 100. Selecione 2 para usar seus US$ 200.'},{type:'question',...q('O que essas duas cotas representam?', ['20% de participação, conforme as regras','Um rendimento mensal garantido','Propriedade direta de todos os bens'],0,'Duas de dez cotas iguais representam 20% de participação neste exemplo. Direitos e condições dependem dos documentos.')} ]},
- tokens:{steps:[{type:'token',title:'Ligue o Token Lab',hint:'Inspecione as três camadas e emita a representação digital das 2 cotas.'},{type:'question',...q('O token, sozinho, prova que o ativo existe?', ['Sim, basta estar em blockchain','Sim, se o token tiver um preço','Não. É preciso verificar a estrutura e os documentos'],2,'O token representa direitos, mas não comprova sozinho o ativo nem garante retorno. Os documentos e a estrutura jurídica são essenciais.')} ]},
- wallet:{steps:[{type:'wallet',title:'Receba seus tokens fictícios',hint:'Escolha a forma de acesso e observe quem controla as credenciais.'},{type:'question',...q('Alguém pede sua chave privada para ajudar. O que fazer?', ['Enviar para a pessoa','Não compartilhar; verificar canais oficiais','Publicar em um grupo para guardar'],1,'Chaves privadas e credenciais podem permitir acesso aos tokens. Não as compartilhe; a custódia por terceiros também exige avaliar riscos e condições.')} ]},
- records:{steps:[{type:'records',title:'Investigue a movimentação',hint:'Abra os três registros fictícios e confira o caminho dos 2 tokens.'},{type:'question',...q('O que a confirmação do registro demonstra?', ['Que não haverá prejuízo','Que o ativo existe fora da rede','Que uma movimentação foi registrada'],2,'O registro permite verificar o evento registrado. Não comprova sozinho a existência, capacidade de pagar suas obrigações ou qualidade do investimento.')} ]},
- risk:{steps:[{type:'risk',scenario:0,title:'O ativo subiu. E seu dinheiro?',hint:'O investimento começa em R$ 1.000 (US$ 200). O ativo sobe 10% e o dólar cai 15%.',...q('O saldo em reais pode cair?', ['Sim, pode cair','Não, o ativo subiu','Blockchain impede a perda'],0,'Os efeitos se multiplicam: 1.000 × 1,10 × 0,85 = R$ 935. Perda de 6,5%.')},{type:'risk',scenario:1,title:'Agora o dólar sobe',hint:'O ativo cai 10%, enquanto o dólar sobe 20%.',...q('Qual resultado ocorre neste cenário?', ['Perda obrigatória','Saldo de R$ 1.080','Saldo não muda'],1,'R$ 1.000 × 0,90 × 1,20 = R$ 1.080. O câmbio compensou a queda neste exemplo, não sempre.')},{type:'risk',scenario:2,title:'Você precisa resgatar hoje',hint:'A cota vale cerca de R$ 1.000, mas não há resgate nem comprador disponível agora.',...q('Você consegue usar esse dinheiro imediatamente?', ['Sim, porque tem um token','Sim, porque há um preço','Não necessariamente'],2,'Valor estimado não é liquidez. Prazo, regras e compradores importam. O registro digital não garante resgate.')},{type:'diversify',title:'Distribua, depois compare',hint:'Distribua R$ 1.000 e explore os três eventos fictícios.'},{type:'question',...q('Diversificar elimina a possibilidade de perda?', ['Não, pode reduzir concentração, mas ainda há risco','Sim, se dividir igualmente','Sim, se investir no exterior'],0,'Mercados podem cair juntos. A distribuição deve considerar objetivos, prazo, tolerância a risco e necessidade de liquidez.')} ]},
- final:{steps:[{type:'sort',title:'Separe as três camadas',hint:'Selecione uma peça e depois seu destino, ou arraste a peça. Cada informação tem um papel diferente.'},{type:'question',...q('Uma cota tokenizada é…',['Uma moeda que sempre valoriza','Uma representação digital de uma participação ou direito','Uma garantia de resgate imediato'],1,'O direito depende da documentação. A tecnologia de representação não garante desempenho.')},{type:'question',...q('Antes de investir, o que você deve verificar?',['Apenas o preço do token','Apenas o registro em blockchain','Documentos, direitos, custódia e riscos'],2,'Avalie a estrutura, responsáveis, condições de resgate, custos e riscos. O registro é apenas uma parte da análise.')} ]}
+import {practiceChecks} from '../data/adaptive.js';
+import {schoolNames,schoolPractice,schoolScenarios,schoolTeaching} from '../data/school.js';
+
+const experiments={
+ frontiers:[{type:'convert',title:'Atravesse o portal',hint:'Converta R$ 1.000 no câmbio fictício de R$ 5 por dólar.'}],
+ shares:[{type:'shares',title:'Monte sua participação',hint:'O patrimônio fictício tem 10 cotas de US$ 100. Selecione 2 para usar seus US$ 200.'}],
+ tokens:[{type:'token',title:'Ligue o Token Lab',hint:'Inspecione ativo, documentos e representação digital.'}],
+ wallet:[{type:'wallet',title:'Receba seus tokens fictícios',hint:'Escolha a forma de acesso e observe quem controla as credenciais.'}],
+ records:[{type:'records',title:'Investigue a movimentação',hint:'Abra os três registros fictícios e confira o caminho dos tokens.'}],
+ risk:[{type:'diversify',title:'Distribua, depois compare',hint:'Distribua R$ 1.000 e explore os três eventos fictícios.'}],
+ final:[{type:'sort',title:'Separe as três camadas',hint:'Selecione uma peça e seu destino, ou arraste a peça.'}]
+};
+const schoolFeedback={
+ 'money-switch':'US$ 20 × R$ 5 = R$ 100. A conversão muda a unidade.',
+ 'share-right':'2 ÷ 10 = 20%. Os direitos de uma cota vêm das regras do investimento.',
+ 'token-right':'O registro representa o direito. Preço, existência do ativo e saída exigem outras verificações.',
+ 'private-key':'A chave pode autorizar ações. Proteja a credencial e confira o canal.',
+ 'record-proof':'O histórico mostra a transferência. Ele não verifica a condição da quadra.',
+ 'risk-plan':'O preço anterior pode ter mudado. Confira o valor disponível e quando ele poderá ser usado.'
+};
+const schoolHints={
+ frontiers:'Altere a cotação. O preço continua em US$ 20.',
+ shares:'Selecione fatias para visualizar a proporção.',
+ tokens:'Inspecione o local, a regra e a representação antes de gerar o passe.',
+ wallet:'Compare as duas formas de controlar o acesso.',
+ records:'Abra os três eventos do torneio.',
+ risk:'Distribua R$ 100 fictícios entre dois planos e explore os imprevistos.',
+ final:'Organize o regulamento, o passe e o histórico do torneio.'
 };
 // Guided examples replace the three risk quizzes. The final region consolidates the guide.
 const scenarios=[
@@ -16,13 +35,19 @@ const scenarios=[
  {type:'risk-demo',scenario:1,title:'O ativo caiu, mas o dólar subiu',hint:'Começamos de novo com US$ 200. O investimento cai 10%, e o dólar sobe de R$ 5 para R$ 6.',explanation:'US$ 180 × R$ 6 = R$ 1.080. Neste exemplo, o dólar compensou a queda do investimento. Não é garantia de que sempre será assim.'},
  {type:'risk-demo',scenario:2,title:'Você precisa do dinheiro hoje',hint:'Sua cota tem valor estimado de R$ 1.000. Porém, não há comprador nem resgate disponível neste momento.',explanation:'Você pode precisar esperar ou aceitar um preço menor, se surgir um comprador. Confira as regras de saída antes de investir.'}
 ];
-export const games=Object.fromEntries(Object.entries(practice).map(([id,g])=>{
- let steps=g.steps;
- if(id==='risk')steps=[...scenarios,...steps.filter(s=>s.type==='diversify'||s.type==='question')];
- if(id==='final')steps=[...steps.filter(s=>s.type==='sort')];
- if(id==='frontiers')steps=steps.filter(s=>s.type!=='question');
- return [id,{steps:[...teaching[id],...steps]}];
-}));
+function buildGames(school){
+ const curriculum=school?schoolTeaching:teaching;
+ return Object.fromEntries(Object.entries(experiments).map(([id,activities])=>{
+  const checks=Object.entries(practiceChecks).filter(([,check])=>check.region===id)
+   .map(([key,check])=>({type:'question',id:key,...check,...(school?{...schoolPractice[key],why:schoolFeedback[key]}:{})}));
+  const demos=id==='risk'?(school?schoolScenarios:scenarios):[];
+  const selected=school?activities.map(activity=>({...activity,title:schoolNames[id],hint:schoolHints[id]})):activities;
+  return [id,{steps:[...curriculum[id],...demos,...selected,...checks]}];
+ }));
+}
+export const games=buildGames(false);
+export const schoolGames=buildGames(true);
+export const gamesFor=mode=>mode==='school'?schoolGames:games;
 export const layers=[{name:'Ativo',text:'Aquilo em que você investe, por exemplo um fundo ligado a imóveis.',icon:'layers'},{name:'Documentos',text:'Dizem o que você comprou, quem é responsável e como pode sair.',icon:'book'},{name:'Token',text:'Representa digitalmente o direito descrito nos documentos. Não cria lucro.',icon:'cube'}];
 export const blocks=[{name:'Emissão',text:'Emissor fictício cria 2 tokens representando 2 cotas.',detail:'Emissor → 2 tokens',icon:'cube'},{name:'Transferência',text:'Os 2 tokens são transferidos do emissor para a carteira fictícia de Capi.',detail:'Emissor → Capi · 2 tokens',icon:'arrow'},{name:'Confirmação',text:'A movimentação é registrada. O registro não prova a existência do ativo fora da rede.',detail:'Registro simulado · confirmado',icon:'check'}];
 export const events=[{name:'Crise no Brasil',local:-25,global:10},{name:'Crise no exterior',local:10,global:-25},{name:'Queda nos dois',local:-20,global:-15}];

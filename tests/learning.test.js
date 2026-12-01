@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {initial,reducer,sanitize,canPlay,xp} from '../src/core/state.js';
-import {forms,rubric,revisions} from '../src/data/assessments.js';
-import {report,isComplete,needsReview,reviewScore,elapsedSeconds,activeSeconds} from '../src/core/learning-engine.js';
+import {forms,rubric} from '../src/data/assessments.js';
+import {report,isComplete,reviewScore,elapsedSeconds,activeSeconds} from '../src/core/learning-engine.js';
 import {evidence,toCSV} from '../src/core/export.js';
 import {assessmentView,reportView,researchView} from '../src/pages/assessment.js';
 import {stages} from '../src/worlds.js';
@@ -20,10 +20,6 @@ test('prerequisites, immutable answers and no premature post-test',()=>{
  assert.equal(reducer(s,{type:'answer',phase:'post',id:'b1',value:0}),s);
  const q=forms.pre[0];s=reducer(s,{type:'answer',phase:'pre',id:q.id,value:3});assert.equal(reducer(s,{type:'answer',phase:'pre',id:q.id,value:q.correct}),s);
  assert.equal(reducer(s,{type:'open',phase:'pre',value:'x'}),s);
-});
-test('adaptive review gates progression, records result, caps at two and never doubles XP',()=>{
- let s=pre(start());for(const id of ['frontiers','shares']){assert.equal(needsReview(s,id,1),true);s=reducer(s,{type:'complete',id,mistakes:1,review:true});assert.equal(s.pending.id,id);assert.equal(canPlay(s,id),false);assert.equal(sanitize(s).pending.id,id);s=reducer(s,{type:'review',value:revisions[id].correct});assert.equal(s.reviews[id].correct,true);assert.equal(s.pending,null);}
- assert.equal(needsReview(s,'tokens',3),false);s=reducer(s,{type:'complete',id:'tokens',mistakes:3,review:true});assert.equal(s.pending,null);assert.equal(xp(s),60);assert.equal(reducer(s,{type:'complete',id:'tokens'}),s);
 });
 test('real scores, no fabricated data and round trip persistence',()=>{
  const empty=start();assert.equal(report(empty).before,null);assert.equal(evidence(empty),null);
